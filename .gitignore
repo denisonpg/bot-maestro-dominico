@@ -1,0 +1,30 @@
+node_modules/ 
+AppData/ 
+Desktop/ 
+Documents/ 
+Downloads/ 
+OneDrive/ 
+Pictures/ 
+Videos/ 
+Music/ 
+Contacts/ 
+Favorites/ 
+Links/ 
+Saved\ Games/ 
+Searches/ 
+3D\ Objects/ 
+.cursor/ 
+.expo/ 
+.ollama/ 
+.pnpm-store/ 
+.bash_history 
+.zshrc 
+.python_history 
+.node_repl_history 
+ntuser.* 
+NTUSER.DAT* 
+*.LOG* 
+*.TM* 
+*.regtrans-ms 
+.gitconfig 
+.nova_bot_config.BROKEN.bak
