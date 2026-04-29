@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 217 33% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 217 33% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 0 72% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 45 93% 47%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 0 72% 51%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  body {
+    @apply bg-pintin-dark text-white antialiased;
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+  
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+  
+  .btn-primary {
+    @apply bg-pintin-red hover:bg-pintin-red-hover text-white font-semibold px-6 py-3 rounded-xl 
+           transition-all duration-200 transform hover:scale-105 active:scale-95 
+           shadow-lg shadow-pintin-red/25;
+  }
+  
+  .btn-secondary {
+    @apply bg-white/10 hover:bg-white/20 text-white font-medium px-6 py-3 rounded-xl 
+           transition-all duration-200 border border-white/10;
+  }
+  
+  .input-field {
+    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white 
+           placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-pintin-red/50 
+           focus:border-transparent transition-all;
+  }
+  
+  .mesa-madera {
+    @apply relative rounded-3xl;
+    background: 
+      radial-gradient(ellipse at center, rgba(26, 60, 40, 0.95) 0%, rgba(20, 45, 30, 0.98) 60%, rgba(15, 35, 25, 1) 100%),
+      linear-gradient(135deg, #2d1810 0%, #4a2c17 25%, #3d2314 50%, #4a2c17 75%, #2d1810 100%);
+    box-shadow: 
+      inset 0 2px 4px rgba(255,255,255,0.05),
+      inset 0 -2px 4px rgba(0,0,0,0.4),
+      0 20px 60px rgba(0,0,0,0.6),
+      0 0 0 8px rgba(45, 24, 16, 0.8),
+      0 0 0 10px rgba(30, 15, 10, 0.9);
+  }
+  
+  .mesa-madera::before {
+    content: '';
+    @apply absolute inset-0 rounded-3xl;
+    background-image: 
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(0,0,0,0.08) 60px,
+        rgba(0,0,0,0.08) 62px
+      );
+    pointer-events: none;
+  }
+  
+  .mesa-madera::after {
+    content: '';
+    @apply absolute inset-4 rounded-2xl;
+    border: 2px solid rgba(184, 134, 11, 0.15);
+    background: 
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(0,0,0,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .mesa-fieltro {
+    @apply relative rounded-2xl;
+    background: 
+      radial-gradient(ellipse at center, rgba(101, 67, 33, 0.95) 0%, rgba(80, 50, 20, 0.98) 60%, rgba(60, 35, 15, 1) 100%),
+      linear-gradient(135deg, #654321 0%, #4a3018 50%, #3d2314 100%);
+    box-shadow: 
+      inset 0 2px 4px rgba(255,255,255,0.05),
+      inset 0 -2px 4px rgba(0,0,0,0.4),
+      0 20px 60px rgba(0,0,0,0.6),
+      0 0 0 6px rgba(74, 48, 24, 0.6);
+  }
+
+  .mesa-fieltro::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl;
+    background-image: 
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.03) 0%, transparent 50%),
+      radial-gradient(circle at 70% 80%, rgba(0,0,0,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .mesa-fieltro::after {
+    content: '';
+    @apply absolute inset-3 rounded-xl;
+    border: 1px solid rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+  
+  .ficha {
+    @apply relative bg-white rounded-lg shadow-lg cursor-pointer transition-all duration-200;
+    width: 40px;
+    height: 80px;
+  }
+  
+  .ficha:hover {
+    @apply transform -translate-y-1 shadow-xl;
+  }
+  
+  .ficha-horizontal {
+    @apply ficha;
+    width: 80px;
+    height: 40px;
+  }
+  
+  .punto {
+    @apply absolute w-1.5 h-1.5 bg-slate-900 rounded-full;
+  }
+  
+  .turno-activo {
+    @apply ring-2 ring-pintin-gold animate-pulse-glow;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-pintin-gold to-pintin-red;
+  }
+  
+  .bg-gradient-gaming {
+    @apply bg-gradient-to-br from-pintin-dark via-pintin-blue to-pintin-dark;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Ripple effect for buttons */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-ripple:active::after {
+  width: 200%;
+  height: 200%;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Noise texture overlay for atmosphere */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glow animations */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(245, 166, 35, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(245, 166, 35, 0.6), 0 0 40px rgba(245, 166, 35, 0.2); }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Counter animation helper */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-count-up {
+  animation: count-up 0.5s ease-out forwards;
+}
